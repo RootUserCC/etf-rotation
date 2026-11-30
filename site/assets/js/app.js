@@ -16,20 +16,20 @@
   let liveChart = null;
   let refreshing = false;
   let activeStratId = (() => {
-    try { return localStorage.getItem(STRAT_KEY) || 'T1'; } catch (e) { return 'T1'; }
+    try { return localStorage.getItem(STRAT_KEY) || 'T2+'; } catch (e) { return 'T2+'; }
   })();
 
   function stratPalette() {
     const light = currentTheme() === 'light';
     return light
-      ? { 'T1': '#4f46e5', 'T2+': '#d97706', 'T3': '#059669', 'T3+': '#9333ea' }
-      : { 'T1': '#6366f1', 'T2+': '#f59e0b', 'T3': '#10b981', 'T3+': '#c084fc' };
+      ? { 'T2+': '#d97706', 'T3+': '#4f46e5' }
+      : { 'T2+': '#f59e0b', 'T3+': '#818cf8' };
   }
 
   function resolveStratId(data) {
     const order = (data && data.strategy_order) || [];
     if (order.includes(activeStratId)) return activeStratId;
-    activeStratId = (data && data.default_strategy) || order[0] || 'T1';
+    activeStratId = (data && data.default_strategy) || order[0] || 'T2+';
     return activeStratId;
   }
 
@@ -326,7 +326,7 @@
     const ls = data.last_signal;
     const alertSvg = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`;
     if (!ls) return;
-    const sid = data.strategy_id || 'T1';
+    const sid = data.strategy_id || 'T2+';
     if (ls.action === 'buy') {
       el.className = 'sig-banner buy';
       el.innerHTML = `${alertSvg}<span>【${sid}】${ls.date} 收盘触发买入信号（DIF 零下拐头向上）→ 下一交易日开盘：切换至进攻仓 <b>${ls.next_offense}</b></span>`;
@@ -352,7 +352,7 @@
       const roleEl = $('posRoleBadge');
       roleEl.className = 'badge ' + (isAtk ? 'badge-atk' : 'badge-div');
       roleEl.textContent = isAtk ? '当前持仓 · 进攻仓' : '当前持仓 · 防守仓';
-      $('posModeBadge').textContent = `${data.strategy_id || 'T1'} · ${data.strategy_badge || 'S1+S2'}`;
+      $('posModeBadge').textContent = `${data.strategy_id || 'T2+'} · ${data.strategy_badge || 'S1+S2'}`;
 
       const codes = last.codes || [];
       const isMulti = codes.length > 1;
@@ -488,7 +488,7 @@
     // 更新 01 走势图执行口径副标题
     const execHint = $('marketExecHint');
     if (execHint && data.exec_desc) {
-      execHint.textContent = `${data.strategy_id || 'T1'}：${data.exec_desc} · 攻 ${data.offense_desc || ''} / 防 ${data.defense_desc || ''}`;
+      execHint.textContent = `${data.strategy_id || 'T2+'}：${data.exec_desc} · 攻 ${data.offense_desc || ''} / 防 ${data.defense_desc || ''}`;
     }
 
     // 上次换仓 & 防守池择优

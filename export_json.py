@@ -1,19 +1,17 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-导出网站数据：平均股价(880003) + T1 / T2+ / T3 / T3+ 四策略完整回测与信号
+导出网站数据：平均股价(880003) + 国内(T2+) / 全球(T3+) 双策略完整回测与信号
 ====================================================================
-四策略统一采用增强信号（S1 + S2）：
+双策略统一采用增强信号（S1 + S2）与同一进攻双核（2024-06-28 前以 512100 拼接历史）：
   - 基础买点：880003 MACD-DIF(17/34) 零轴下方拐头向上
   - 基础卖点：880003 MACD-DIF(17/34) 任意位置拐头向下
   - S1 零下回落过滤：DIF > 0 拐头即卖；DIF <= 0 须满足 (近20日最高DIF - 当日DIF)/close > 0.0010 才卖
   - S2 风格比值防洗盘：进攻/防守连续比值 R 的 DIF(12/26) 处于零上上行时屏蔽卖出
 
-四策略标的配置与执行口径（2024-06-28 前进攻腿以 512100 拼接历史，此后切至实盘标的）：
-  - T1  ：进攻 100% 159552 ｜ 防守 100% 512890 ｜ 买卖均 T+1 开盘
-  - T2+ ：进攻 60% 159552 + 40% 588220 ｜ 防守 100% 512890 ｜ 买 T+1 开盘、卖 T 日尾盘
-  - T3  ：进攻 100% 159552 ｜ 防守 34% 512890 + 33% 518880 + 33% 513100 ｜ 买卖均 T+1 开盘
-  - T3+ ：进攻 60% 159552 + 40% 588220 ｜ 防守 34% 512890 + 33% 518880 + 33% 513100 ｜ 买 T+1 开盘、卖 T 日尾盘
+双策略标的配置与执行口径（统一买 T+1 开盘、卖 T 日尾盘）：
+  - T2+（国内）：进攻 60% 159552 + 40% 588220 ｜ 防守 100% 512890
+  - T3+（全球）：进攻 60% 159552 + 40% 588220 ｜ 防守 34% 512890 + 33% 518880 + 33% 513100
 
 收益按后复权真实成交拆段计算（含双边万1佣金），价格展示使用不复权真实价。
 输出 site/data.json
@@ -59,22 +57,9 @@ ETF_NAMES = {
 
 STRATEGY_SPECS = [
     {
-        'id': 'T1',
-        'name': 'T1 · 纯信号升级',
-        'short_name': 'T1 纯信号升级',
-        'badge': 'S1+S2 · T+1开盘',
-        'offense_mode': 'single',
-        'defense_mode': '512890',
-        'exec_mode': 't1_open',
-        'offense_desc': '100% 159552 中证2000增强',
-        'defense_desc': '100% 512890 红利低波',
-        'exec_desc': '买卖均 T+1 开盘成交',
-        'summary': '零新增标的，仅升级 S1+S2 卖出防洗盘过滤',
-    },
-    {
         'id': 'T2+',
-        'name': 'T2+ · 纯国内无杠杆',
-        'short_name': 'T2+ 纯国内全栈',
+        'name': '国内版 · 纯国内极简',
+        'short_name': '国内版 (T2+)',
         'badge': 'S1+S2 · A3尾盘卖',
         'offense_mode': 'dual_60_40',
         'defense_mode': '512890',
@@ -82,25 +67,12 @@ STRATEGY_SPECS = [
         'offense_desc': '60% 159552 + 40% 588220',
         'defense_desc': '100% 512890 红利低波',
         'exec_desc': '买 T+1 开盘 · 卖 T 日尾盘',
-        'summary': '纯国内极简防守，微盘/科创双核 + 单一红利低波防守',
-    },
-    {
-        'id': 'T3',
-        'name': 'T3 · 全球风险收益比',
-        'short_name': 'T3 全球低波优选',
-        'badge': 'S1+S2 · T+1开盘',
-        'offense_mode': 'single',
-        'defense_mode': 'glb_333',
-        'exec_mode': 't1_open',
-        'offense_desc': '100% 159552 中证2000增强',
-        'defense_desc': '34% 512890 + 33% 518880 + 33% 513100',
-        'exec_desc': '买卖均 T+1 开盘成交',
-        'summary': '无杠杆 Calmar 天花板，红利低波+黄金+纳指三资产防守',
+        'summary': '纯国内无 QDII 溢价，微盘/科创双核进攻 + 单一红利低波防守',
     },
     {
         'id': 'T3+',
-        'name': 'T3+ · 全球全栈最高',
-        'short_name': 'T3+ 全球全栈',
+        'name': '全球版 · 三资产防守',
+        'short_name': '全球版 (T3+)',
         'badge': 'S1+S2 · A3尾盘卖',
         'offense_mode': 'dual_60_40',
         'defense_mode': 'glb_333',
@@ -108,7 +80,7 @@ STRATEGY_SPECS = [
         'offense_desc': '60% 159552 + 40% 588220',
         'defense_desc': '34% 512890 + 33% 518880 + 33% 513100',
         'exec_desc': '买 T+1 开盘 · 卖 T 日尾盘',
-        'summary': '无杠杆最高收益全栈配置（513100 高溢价可切 513500）',
+        'summary': '微盘/科创双核进攻 + 红利低波/黄金/纳指三资产分散防守（513100 高溢价可切 513500）',
     },
 ]
 
@@ -596,8 +568,8 @@ def main():
         'checkpoints': ['10:30', '11:30', '14:00'],
     }
 
-    # 顶层保留 T1 的核心字段，保证 live.py 等旧读取方无缝兼容
-    t1 = strategies['T1']
+    # 顶层默认镜像 T2+，保证 live.py 等读取方无缝兼容
+    default_s = strategies['T2+']
     out = {
         'dates': dates,
         'avg': series(avg),
@@ -618,13 +590,13 @@ def main():
         's1_threshold': S1_TH,
         'r_dif': [round(float(v), 4) if not pd.isna(v) else None for v in sig['r_dif'].values],
         'r_strong': [bool(v) for v in sig['r_strong'].values],
-        # 顶层默认镜像 T1（兼容 live.py）
-        'trades': t1['trades'],
-        'legs': t1['legs'],
-        'hold_spans': t1['hold_spans'],
-        'nav_strat': t1['nav_strat'],
-        # 四策略完整数据
-        'default_strategy': 'T1',
+        # 顶层默认镜像 T2+（兼容 live.py）
+        'trades': default_s['trades'],
+        'legs': default_s['legs'],
+        'hold_spans': default_s['hold_spans'],
+        'nav_strat': default_s['nav_strat'],
+        # 三策略完整数据
+        'default_strategy': 'T2+',
         'strategy_order': [s['id'] for s in STRATEGY_SPECS],
         'strategies': strategies,
         'defense_pick': defense_pick,

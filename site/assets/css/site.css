@@ -501,10 +501,10 @@ body {
   cursor: pointer;
 }
 
-/* ---------- 四策略切换卡片条 ---------- */
+/* ---------- 策略切换卡片条 ---------- */
 .strat-bar {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
 .strat-tab {

@@ -174,7 +174,7 @@ def signal_preview(closes, live_value=None, ratio_ctx=None, etfs=None, live_ohlc
     if dif_now < 0:
         if holding == 'div' and dif_now > dif_prev:
             preview = 'buy'
-            note = '若现在收盘：DIF 零下拐头向上 → 明日开盘买入进攻仓（T1/T3买159552；T2+/T3+买60%159552+40%588220）'
+            note = '若现在收盘：DIF 零下拐头向上 → 明日开盘买入进攻仓（60% 159552 + 40% 588220）'
         elif holding == 'atk' and dif_now < dif_prev:
             if not s1_pass:
                 blocked_reason = f'S1 零下回落 {rel_drop*1000:.2f}‰ ≤ 1.0‰'
@@ -184,7 +184,7 @@ def signal_preview(closes, live_value=None, ratio_ctx=None, etfs=None, live_ohlc
                 note = f'若现在收盘：DIF 拐头向下，但被 {blocked_reason} 屏蔽 → 维持进攻仓'
             else:
                 preview = 'sell'
-                note = '若现在收盘：DIF 拐头向下且通过 S1+S2 → T1/T3 明日开盘切防守；T2+/T3+ 可在 14:55 后尾盘切防守'
+                note = '若现在收盘：DIF 拐头向下且通过 S1+S2 → 14:55 后尾盘切防守（国内 100% 512890 / 全球 34% 512890+33% 518880+33% 513100）'
         elif holding == 'div':
             note = '若现在收盘：无买入信号（需 DIF 由降转升且仍在零下）'
         else:
@@ -196,7 +196,7 @@ def signal_preview(closes, live_value=None, ratio_ctx=None, etfs=None, live_ohlc
                 note = f'若现在收盘：DIF 高位拐头向下，但被 {blocked_reason} 屏蔽 → 维持进攻仓'
             else:
                 preview = 'sell'
-                note = '若现在收盘：DIF 高位拐头向下且通过 S2 → T1/T3 明日开盘切防守；T2+/T3+ 可在 14:55 后尾盘切防守'
+                note = '若现在收盘：DIF 高位拐头向下且通过 S2 → 14:55 后尾盘切防守（国内 100% 512890 / 全球 34% 512890+33% 518880+33% 513100）'
         elif holding == 'div':
             note = '若现在收盘：无买入信号（DIF 在零上，仅零下买入）'
         else:

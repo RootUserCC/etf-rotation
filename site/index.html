@@ -2,9 +2,9 @@
 <html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<title>ETF 轮动监控终端 · T1 / T2+ / T3 / T3+ 增强策略</title>
+<title>ETF 轮动监控终端 · 国内 / 全球双策略</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="基于平均股价(880003) MACD-DIF(17/34) + S1/S2 防洗盘过滤的 ETF 轮动监控终端：支持 T1、T2+、T3、T3+ 四策略实时持仓、走势信号、同屏净值对比与完整交易台账。">
+<meta name="description" content="基于平均股价(880003) MACD-DIF(17/34) + S1/S2 防洗盘过滤的 ETF 轮动监控终端：60% 159552 + 40% 588220 进攻双核，支持国内与全球两套防守方案实时监控与净值对比。">
 <script>
   try {
     var t = localStorage.getItem('etf-site-theme');
@@ -31,7 +31,7 @@
       </span>
       <div>
         <div class="brand-title">ETF 轮动监控</div>
-        <div class="brand-tag">880003 · S1+S2 四策略</div>
+        <div class="brand-tag">880003 · 国内 / 全球</div>
       </div>
     </a>
 
@@ -97,7 +97,7 @@
           <div>
             <div class="pos-badges">
               <span class="badge badge-neutral" id="posRoleBadge">加载中</span>
-              <span class="badge badge-neutral" id="posModeBadge">T1 · S1+S2</span>
+              <span class="badge badge-neutral" id="posModeBadge">T2+ · S1+S2</span>
             </div>
             <div class="pos-name">
               <span id="posAssetName">--</span>
@@ -269,8 +269,8 @@
     <div class="card">
       <div class="card-head">
         <div class="card-title-group">
-          <h3>四策略净值同屏对比</h3>
-          <span class="card-sub">T1 / T2+ / T3 / T3+ 净值同屏对比 · 当前选中策略加粗高亮（含双边万1佣金）</span>
+          <h3>双策略净值同屏对比</h3>
+          <span class="card-sub">国内版 / 全球版 净值同屏对比 · 当前选中策略加粗高亮（含双边万1佣金）</span>
         </div>
         <div class="card-tools">
           <div class="seg" id="navRange">
@@ -443,14 +443,14 @@
   <section class="section" id="methodology">
     <div class="section-bar">
       <h2><span class="sec-idx">05</span>策略原理与系统状态</h2>
-      <span class="sec-note">T1 / T2+ / T3 / T3+ 统一 S1+S2 增强信号框架与本地管道健康度</span>
+      <span class="sec-note">国内版 / 全球版 统一 S1+S2 增强信号与进攻双核（60% 159552 + 40% 588220）</span>
     </div>
 
-    <!-- 四策略实时绩效总表（随 data.json 自动更新） -->
+    <!-- 双策略实时绩效总表（随 data.json 自动更新） -->
     <div class="card">
       <div class="card-head">
         <div class="card-title-group">
-          <h3>四策略实时回测对照总表</h3>
+          <h3>双策略实时回测对照总表</h3>
           <span class="card-sub" id="compareTableSub">全部统一按后复权真实成交拆段计算，扣除双边万1佣金（点击任意行可切换策略）</span>
         </div>
       </div>
@@ -497,7 +497,7 @@
             </div>
             <div class="rule-item">
               <div class="rule-head"><span class="rule-num">04</span><h4>多资产配比与 A3 执行</h4></div>
-              <p><b>T1/T3</b> 买卖均在 T+1 开盘成交；<b>T2+/T3+</b> 买入 T+1 开盘、卖出在 T 日尾盘（14:55 后明确转降时）执行。513100 场内溢价超过 3%–5% 时建议临时替换为 513500 或回退 512890+518880。</p>
+              <p><b>进攻仓统一为 60% 159552 + 40% 588220</b>，防守仓分<b>国内版（100% 512890）</b>与<b>全球版（34% 512890 + 33% 518880 + 33% 513100）</b>；均采用 A3 非对称执行（买 T+1 开盘、卖 T 日 14:55 尾盘）。513100 场内溢价超过 3%–5% 时可临时换 513500 或切回国内版。</p>
             </div>
             <div class="rule-item span-2">
               <div class="rule-head"><span class="rule-num">05</span><h4>盘中分时买点 · x_turn 拐点投影（防高开低走 + T+1 防锁仓）</h4></div>
